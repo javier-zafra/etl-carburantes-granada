@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_granada
+    environment:
+      POSTGRES_USER: etl_user
+      POSTGRES_PASSWORD: etl_password
+      POSTGRES_DB: carburantes_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d carburantes_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  etl_app:
+    build: .
+    container_name: python_etl_gasolineras_granada
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: postgresql://etl_user:etl_password@db:5432/carburantes_db
+
+volumes:
+  datos_postgres:
