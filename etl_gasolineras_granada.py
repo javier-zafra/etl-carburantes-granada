@@ -43,7 +43,7 @@ MUNICIPIOS_AREA_METROPOLITANA = [
 
 
 def descargar_datos() -> list[dict]:
-    logging.info("Descargando datos desde la API oficial del MITECO...")
+    logging.info("Descargando datos desde la API oficial del MITECO")
     resp = requests.get(URL_GASOLINERAS_GRANADA, timeout=15)
     resp.raise_for_status()
     return resp.json()["ListaEESSPrecio"]
@@ -156,7 +156,7 @@ def guardar_en_postgres(df_gasolineras: pd.DataFrame) -> None:
                 },
             )
 
-        logging.info("Carga incremental completada en PostgreSQL.")
+        logging.info("Carga completada en PostgreSQL.")
         mostrar_top_baratas(conn)
 
 
@@ -179,7 +179,7 @@ def mostrar_top_baratas(conn) -> None:
 
         logging.info("--- TOP 5 MÁS BARATAS (%s) ---", etiqueta)
         for muni, marca, direccion, precio in filas:
-            logging.info("  %s | %s (%s) -> %.3f €/L", muni, marca, direccion, precio)
+            logging.info("%s | %s (%s) -> %.3f €/L", muni, marca, direccion, precio)
 
 
 if __name__ == "__main__":

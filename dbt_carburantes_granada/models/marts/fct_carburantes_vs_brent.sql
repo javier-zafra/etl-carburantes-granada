@@ -1,0 +1,20 @@
+SELECT
+    fecha,
+    id_estacion,
+    marca,
+    municipio,
+    direccion,
+    horario,
+    abierto_24h,
+    precio_gasoleo_a,
+    estado_gasoleo_a,
+    precio_gasolina_95,
+    estado_gasolina_95,
+    precio_brent_dolares,
+    tasa_eur_dolar,
+    precio_brent_eur_litro,
+    ROUND(precio_gasoleo_a - precio_brent_eur_litro, 4) AS diferencial_gasoleo_a,
+    ROUND(precio_gasolina_95 - precio_brent_eur_litro, 4) AS diferencial_gasolina_95,
+    ROUND((precio_brent_eur_litro / NULLIF(precio_gasoleo_a, 0)) * 100, 2) AS pct_crudo_gasoleo_a,
+    ROUND((precio_brent_eur_litro / NULLIF(precio_gasolina_95, 0)) * 100, 2) AS pct_crudo_gasolina_95
+FROM {{ ref('int_carburantes_brent_unidos') }}

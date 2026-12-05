@@ -1,0 +1,12 @@
+dbt_carburantes_granada:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: db
+      user: etl_user
+      password: etl_password
+      port: 5432
+      dbname: carburantes_db
+      schema: datos_analisis
+      threads: 4

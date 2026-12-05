@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: datos_crudos
+    description: "Tablas crudas cargadas en PostgreSQL por los scripts de extracción en Python."
+    schema: public
+    tables:
+      - name: gasolineras_granada
+        columns:
+          - name: fecha_consulta
+            description: "Fecha en la que se extrajo el precio (YYYY-MM-DD)."
+            tests: [not_null]
+          - name: id_estacion
+            description: "Identificador oficial único de la gasolinera (IDEESS)."
+            tests: [not_null]
+          - name: marca
+            description: "Rótulo o marca comercial de la estación de servicio."
+          - name: municipio
+            description: "Municipio del Área Metropolitana de Granada."
+          - name: direccion
+            description: "Dirección postal de la gasolinera."
+          - name: horario
+            description: "Horario de apertura publicado por la estación."
+          - name: abierto_24h
+            description: "Booleano que indica si la estación opera las 24 horas."
+          - name: precio_gasoleo_a
+            description: "Precio por litro del Gasóleo A en euros (puede ser nulo si no dispone)."
+          - name: estado_gasoleo_a
+            description: "Disponibilidad del surtidor de Gasóleo A (DISPONIBLE / NO DISPONIBLE)."
+          - name: precio_gasolina_95
+            description: "Precio por litro de la Gasolina 95 E5 en euros (puede ser nulo si no dispone)."
+          - name: estado_gasolina_95
+            description: "Disponibilidad del surtidor de Gasolina 95 (DISPONIBLE / NO DISPONIBLE)."
+      - name: brent
+        columns:
+          - name: fecha
+            tests: [unique, not_null]
+          - name: precio_brent_dolares
+            tests: [not_null]
+      - name: tipo_cambio_euro_dolar
+        columns:
+          - name: fecha
+            tests: [unique, not_null]
+          - name: valor_tipo_cambio
+            tests: [not_null]
