@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: fct_carburantes_vs_brent
+    description: "Tabla maestra diaria por estación con precios en surtidor, coste del Brent en €/litro, diferenciales brutos y porcentaje que representa el crudo."
+    columns:
+      - name: fecha
+        description: "Fecha de consulta del precio (YYYY-MM-DD)."
+        tests: [not_null]
+      - name: id_estacion
+        description: "Identificador oficial único de la estación de servicio (IDEESS)."
+        tests: [not_null]
+      - name: marca
+        description: "Rótulo o marca comercial de la estación de servicio."
+      - name: municipio
+        description: "Municipio del Área Metropolitana de Granada."
+        tests: [not_null]
+      - name: direccion
+        description: "Dirección postal de la gasolinera."
+      - name: horario
+        description: "Horario de apertura publicado por la estación."
+      - name: abierto_24h
+        description: "Booleano que indica si la estación opera las 24 horas."
+      - name: precio_gasoleo_a
+        description: "Precio por litro del Gasóleo A en euros (puede ser nulo si no dispone)."
+      - name: estado_gasoleo_a
+        description: "Disponibilidad del surtidor de Gasóleo A."
+      - name: precio_gasolina_95
+        description: "Precio por litro de la Gasolina 95 E5 en euros (puede ser nulo si no dispone)."
+      - name: estado_gasolina_95
+        description: "Disponibilidad del surtidor de Gasolina 95."
+      - name: precio_brent_dolares
+        description: "Cotización oficial del barril de Brent en dólares estadounidenses ($/barril)."
+        tests: [not_null]
+      - name: tasa_eur_dolar
+        description: "Tipo de cambio oficial de referencia EUR/USD publicado por el BCE."
+        tests: [not_null]
+      - name: precio_brent_eur_litro
+        description: "Cotización del barril de Brent convertida a euros por litro."
+        tests: [not_null]
+      - name: diferencial_gasoleo_a
+        description: "Margen bruto e impuestos (€/litro) entre el precio en surtidor del Gasóleo A y el crudo Brent."
+      - name: diferencial_gasolina_95
+        description: "Margen bruto e impuestos (€/litro) entre el precio en surtidor de la Gasolina 95 y el crudo Brent."
+      - name: pct_crudo_gasoleo_a
+        description: "Porcentaje (%) del precio final del Gasóleo A que corresponde al coste puro del petróleo Brent."
+      - name: pct_crudo_gasolina_95
+        description: "Porcentaje (%) del precio final de la Gasolina 95 que corresponde al coste puro del petróleo Brent."
+
+  - name: agg_resumen_diario_municipios
+    description: "Resumen diario agregado por municipio con precios medios, mínimos, máximos y ahorro por depósito de 50 litros."
+    columns:
+      - name: fecha
+        description: "Fecha de consulta (YYYY-MM-DD)."
+        tests: [not_null]
+      - name: municipio
+        description: "Localidad del Área Metropolitana de Granada."
+        tests: [not_null]
+      - name: total_estaciones
+        description: "Número total de estaciones registradas en el municipio ese día."
+        tests: [not_null]
+      - name: total_abierto_24
+        description: "Número de estaciones del municipio que abren las 24 horas."
+        tests: [not_null]
+      - name: precio_medio_gasoleo_a
+        description: "Precio promedio por litro del Gasóleo A en el municipio ese día."
+      - name: precio_min_gasoleo_a
+        description: "Precio mínimo por litro del Gasóleo A encontrado en el municipio ese día."
+      - name: precio_max_gasoleo_a
+        description: "Precio máximo por litro del Gasóleo A encontrado en el municipio ese día."
+      - name: ahorro_deposito_50l_gasoleo_a
+        description: "Ahorro máximo en euros por llenar un depósito de 50L de Gasóleo A entre la estación más cara y la más barata del municipio."
+      - name: precio_medio_gasolina_95
+        description: "Precio promedio por litro de la Gasolina 95 en el municipio ese día."
+      - name: precio_min_gasolina_95
+        description: "Precio mínimo por litro de la Gasolina 95 encontrado en el municipio ese día."
+      - name: precio_max_gasolina_95
+        description: "Precio máximo por litro de la Gasolina 95 encontrado en el municipio ese día."
+      - name: ahorro_deposito_50l_gasolina_95
+        description: "Ahorro máximo en euros por llenar un depósito de 50L de Gasolina 95 entre la estación más cara y la más barata del municipio."
+      - name: precio_brent_eur_litro
+        description: "Coste del barril de Brent en euros por litro ese día."
+        tests: [not_null]
+
+  - name: agg_promedio_dia
+    description: "Serie temporal diaria global del Área Metropolitana con variaciones porcentuales y medias móviles a 7 días."
+    columns:
+      - name: fecha
+        description: "Fecha de medición (clave única diaria)."
+        tests: [unique, not_null]
+      - name: precio_brent_eur_litro
+        description: "Precio diario del crudo Brent en euros por litro."
+        tests: [not_null]
+      - name: precio_medio_gasoleo_a
+        description: "Precio medio diario del Gasóleo A en toda el Área Metropolitana."
+      - name: precio_medio_gasolina_95
+        description: "Precio medio diario de la Gasolina 95 en toda el Área Metropolitana."
+      - name: var_diaria_brent_pct
+        description: "Variación porcentual (%) del precio del Brent respecto al día anterior."
+      - name: var_diaria_gasoleo_pct
+        description: "Variación porcentual (%) del precio medio del Gasóleo A respecto al día anterior."
+      - name: var_diaria_gasolina_pct
+        description: "Variación porcentual (%) del precio medio de la Gasolina 95 respecto al día anterior."
+      - name: media_movil_7d_brent
+        description: "Media móvil suavizada de los últimos 7 días para el precio del Brent (€/litro)."
+      - name: media_movil_7d_gasoleo_a
+        description: "Media móvil suavizada de los últimos 7 días para el Gasóleo A (€/litro)."
+      - name: media_movil_7d_gasolina_95
+        description: "Media móvil suavizada de los últimos 7 días para la Gasolina 95 (€/litro)."
+      - name: var_brent_hace_7d_pct
+        description: "Variación porcentual (%) del precio del Brent frente a hace exactamente 7 días."
+
+  - name: dim_ranking_estaciones
+    description: "Dimensión histórica de estaciones de servicio con precios medios acumulados, comparativa frente a su municipio y puesto en el ranking."
+    columns:
+      - name: id_estacion
+        description: "Identificador oficial único de la estación de servicio (clave primaria)."
+        tests: [unique, not_null]
+      - name: marca
+        description: "Rótulo o marca comercial de la gasolinera."
+      - name: municipio
+        description: "Municipio donde se ubica la estación."
+        tests: [not_null]
+      - name: direccion
+        description: "Dirección postal de la gasolinera."
+      - name: horario
+        description: "Horario de apertura publicado por la estación."
+      - name: abierto_24h
+        description: "Booleano que indica si la estación opera las 24 horas."
+      - name: dias_registrados
+        description: "Número total de días con precios registrados para esta estación."
+        tests: [not_null]
+      - name: precio_historico_medio_gasoleo_a
+        description: "Precio promedio histórico del Gasóleo A en esta estación."
+      - name: precio_historico_medio_gasolina_95
+        description: "Precio promedio histórico de la Gasolina 95 en esta estación."
+      - name: diferencia_vs_media_municipio_gasoleo
+        description: "Diferencia (€/litro) entre el precio medio de esta estación y la media de su municipio en Gasóleo A (negativo = más barata)."
+      - name: diferencia_vs_media_municipio_gasolina
+        description: "Diferencia (€/litro) entre el precio medio de esta estación y la media de su municipio en Gasolina 95 (negativo = más barata)."
+      - name: ranking_en_municipio_gasoleo_a
+        description: "Posición histórica de la estación en su municipio para Gasóleo A (1 = más barata; nulo si no dispone)."
+      - name: ranking_en_municipio_gasolina_95
+        description: "Posición histórica de la estación en su municipio para Gasolina 95 (1 = más barata; nulo si no dispone)."
